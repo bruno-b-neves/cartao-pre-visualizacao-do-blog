@@ -1,0 +1,171 @@
+@font-face {
+  font-family: 'Figtree';
+  src: url('../fonts/Figtree-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('../fonts/Figtree-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Figtree';
+  line-height: 1.5;
+  font-weight: 500;
+  color: #333;
+  background-color: #F4D04E;
+  min-width: 100vw;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-block: 16px; 
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+
+    width: 100%;
+    height: auto;
+    max-width: 327px;
+    max-height: 507px;
+    border-radius: 20px;
+    gap: 24px;
+    box-shadow: inset -4px -4px 0px 4px #111;
+}
+
+.card > .card-body {
+    position: relative;
+    top: -7px;
+    left: -8px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+    background-color: #fff;
+    border-radius: 20px;
+
+}
+
+.image-base {
+    max-width: 279px;
+    max-height: 200px;
+}
+
+.image-base img {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 100%;
+    height: auto;
+    gap: 12px;
+}
+
+.badge {
+    display: inline-flex;
+    justify-self: flex-start;
+    gap: 8px;
+    background-color: #F4D04E;
+    color: #111;
+    padding: 4px 12px;
+    border-radius: 8px;
+}
+
+.badge > span {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #111;
+    font-weight: 800;
+}
+
+p.info-date {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #111;
+    font-weight: 500;
+}
+
+.content > h1 {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #111;
+    font-weight: 800
+}
+
+.content > .description {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #6b6b6b;
+    font-weight: 500;
+}
+
+.avatar-user {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 12px;
+}
+
+.avatar-user img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.avatar-user > p {
+    font-family: 'Figtree';
+    font-size: 14px;
+    line-height: 1.5;
+    color: #111;
+    font-weight: 800;
+}
+
+@media (min-width: 1024px) {
+    .card:hover, .card > .card-body:hover {
+        transition: color 0.3s ease-in-out;
+        cursor: pointer;
+    }
+
+    .card:hover > .card-body .content > h1 {
+        color: #F4D04E;
+        transition: color 0.3s ease-in-out;
+    }
+
+    .badge  span,
+    p.info-date {
+        font-size: 14px;
+        line-height: 150%;
+    }
+
+    .content > h1 {
+        font-size: 24px;
+        line-height: 150%;
+    }
+
+    .content > .description {
+        font-size: 16px;
+        line-height: 150%;
+    }
+}
