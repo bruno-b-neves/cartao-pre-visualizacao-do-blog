@@ -24,7 +24,7 @@ body {
   font-weight: 500;
   color: #333;
   background-color: #F4D04E;
-  min-width: 100vw;
+  width: 100%;
 }
 
 .container {
@@ -40,8 +40,8 @@ body {
     position: relative;
     display: flex;
     flex-direction: column;
-
-
+    transition: color 0.3s ease-in-out;
+    cursor: pointer;
     width: 100%;
     height: auto;
     max-width: 327px;
@@ -143,11 +143,6 @@ p.info-date {
 }
 
 @media (min-width: 1024px) {
-    .card:hover, .card > .card-body:hover {
-        transition: color 0.3s ease-in-out;
-        cursor: pointer;
-    }
-
     .card:hover > .card-body .content > h1 {
         color: #F4D04E;
         transition: color 0.3s ease-in-out;

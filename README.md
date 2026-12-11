@@ -1,97 +1,56 @@
 # Blog Preview Card
 
-Cartão de prévia de um artigo de blog, desenvolvido como parte do [desafio Blog Preview Card do Frontend Mentor](https://www.frontendmentor.io/challenges/blog-preview-card-ckPaj01IcS).
+Cartão de prévia de um artigo de blog, desenvolvido com HTML e CSS a partir do [desafio Blog Preview Card do Frontend Mentor](https://www.frontendmentor.io/challenges/blog-preview-card-ckPaj01IcS).
 
-O projeto tem como objetivo reproduzir o design fornecido, praticando HTML semântico, estilização com CSS, responsividade e acessibilidade.
+A página apresenta ilustração, categoria, data de publicação, título, descrição e identificação do autor sobre um fundo amarelo.
 
-**Status:** em desenvolvimento.
+## Implementação
 
-## Sumário
+- **HTML:** conteúdo organizado em `main` e `section`, com um `h1`, parágrafos e imagens com atributos `alt` e dimensões declaradas.
+- **Layout:** Flexbox para posicionar o cartão e alinhar o autor; Grid para organizar os textos. O cartão usa `width: 100%` e `max-width: 327px`, com espaçamento interno de 24px.
+- **CSS compartilhado:** redefinição de margens, preenchimentos e `box-sizing: border-box`, incluindo os pseudoelementos `::before` e `::after`.
+- **Tipografia:** fonte variável Figtree carregada localmente com `@font-face`, nas versões normal e itálica, com faixa declarada de pesos de 100 a 900. Os textos usam pesos 500 e 800.
+- **Responsividade:** estilos iniciais para telas pequenas e uma media query a partir de 1024px que aumenta os tamanhos dos textos. A largura máxima do cartão permanece em 327px.
+- **Acabamento:** cantos arredondados, superfície branca deslocada sobre uma sombra interna escura e título amarelo ao passar o cursor sobre o cartão em telas a partir de 1024px.
 
-- [Sobre o projeto](#sobre-o-projeto)
-- [Requisitos da interface](#requisitos-da-interface)
-- [Tecnologias previstas](#tecnologias-previstas)
-- [Referências de design](#referências-de-design)
-- [Como executar localmente](#como-executar-localmente)
-- [Validação da interface](#validação-da-interface)
-- [Próximos passos](#próximos-passos)
-- [Colaboração com IA](#colaboração-com-ia)
-- [Autor e créditos](#autor-e-créditos)
+O projeto não utiliza JavaScript, bibliotecas, dependências de instalação ou etapa de compilação.
 
-## Sobre o projeto
+## Como executar
 
-A interface apresenta um cartão com a imagem de destaque de um artigo, categoria, data de publicação, título, descrição e identificação do autor.
+1. Clone ou baixe este repositório.
+2. Abra o [index.html](./index.html) no navegador, mantendo a pasta `assets` na mesma posição.
 
-O desafio é transformar o layout de referência em uma página funcional, respeitando a hierarquia visual, as cores, a tipografia, os espaçamentos e os estados de interação.
+Os estilos estão em [assets/styles/base.css](./assets/styles/base.css); imagens e fontes ficam nas respectivas pastas dentro de `assets`.
 
-## Requisitos da interface
+## Validação realizada
 
-Os critérios de conclusão previstos para o projeto são:
+Na revisão estática do HTML e do CSS, foram conferidos:
 
-- Apresentar todo o conteúdo do cartão com uma estrutura HTML semântica.
-- Reproduzir o design fornecido para dispositivos móveis e computadores.
-- Adaptar o cartão a diferentes larguras de tela, evitando rolagem horizontal.
-- Aplicar a fonte Figtree e a paleta de cores do desafio.
-- Exibir os estados de interação do título ao passar o cursor e ao receber foco pelo teclado.
-- Manter os elementos interativos acessíveis pelo teclado, com foco visível.
-- Usar textos alternativos adequados nas imagens, conforme sua função.
+- A existência de todos os arquivos locais referenciados: folha de estilos, imagens e fontes.
+- A presença de um único `main` e um único `h1`.
+- As regras de dimensionamento, os pesos da fonte e a media query descritos acima.
 
-## Tecnologias previstas
+Essa conferência não comprova a fidelidade visual ou a ausência de transbordamento. Ainda falta testar a página no navegador em 320px, 375px, larguras intermediárias e 1440px, além de verificar carregamento da fonte, ampliação e comportamento do hover.
 
-- **HTML5:** estrutura e organização semântica do conteúdo.
-- **CSS3:** layout, tipografia, cores, espaçamentos, responsividade e estados de interação.
+O título é um `h1` sem link, e o cartão não contém elementos interativos. O efeito de hover é apenas visual; não há navegação para o artigo nem estado de foco por teclado implementados.
 
-A abordagem planejada é mobile first, começando pela apresentação em telas pequenas e adaptando a interface para telas maiores.
+## Aprendizados
 
-## Referências de design
+- Combinar largura fluida com `max-width` limita o crescimento do cartão; a media query pode alterar a tipografia sem mudar esse limite.
+- Aplicar `border-box` também aos pseudoelementos mantém uma regra comum para o cálculo das dimensões.
+- Declarar a faixa de pesos em `@font-face` permite usar pesos diferentes com o mesmo arquivo de fonte variável.
+- Um efeito visual de hover não cria uma interação acessível: uma futura navegação pelo título precisa de um link e de foco visível.
 
-Os layouts de referência do desafio ficam na pasta `design`, e as imagens e fontes fornecidas ficam na pasta `assets`.
+## Melhorias pendentes
 
-As especificações de cores e tipografia estão no [guia de estilos](./style-guide.md).
-
-- **Fonte:** Figtree.
-- **Pesos fornecidos:** 500 e 800.
-- **Tamanho de referência dos parágrafos:** 16px.
-- **Larguras dos layouts de referência:** 375px para dispositivos móveis e 1440px para computadores.
-
-Essas larguras são referências visuais. A interface também deverá funcionar nos tamanhos intermediários e em telas a partir de 320px.
-
-## Como executar localmente
-
-1. Baixe os arquivos do projeto ou clone este repositório.
-2. Mantenha o `index.html` e a pasta `assets` em suas posições originais, preservando os caminhos dos arquivos.
-3. Abra o arquivo `index.html` no navegador.
-
-Para a implementação planejada em HTML e CSS, a visualização local dispensa instalação de dependências e etapa de compilação.
-
-## Validação da interface
-
-Antes da conclusão, serão verificados:
-
-- A fidelidade visual em relação aos layouts fornecidos.
-- A adaptação do conteúdo em telas de 320px, 375px, larguras intermediárias e 1440px.
-- A navegação por teclado e a visibilidade do foco.
-- Os estados de interação dos links.
-- O carregamento correto das imagens e da fonte.
-- A legibilidade do conteúdo e o comportamento com ampliação do navegador.
-
-Essas verificações estão previstas e serão registradas conforme o desenvolvimento avançar.
-
-## Próximos passos
-
-- Estruturar o conteúdo do cartão com HTML semântico.
-- Implementar os estilos e a responsividade.
-- Validar a interface com base nos critérios acima.
-- Registrar os aprendizados e as decisões técnicas da implementação.
-- Adicionar uma captura de tela da versão implementada.
-- Publicar o projeto e incluir o endereço do site neste README.
-- Enviar a solução ao Frontend Mentor.
+- Concluir a validação visual e de responsividade no navegador.
+- Revisar os textos alternativos conforme a função de cada imagem.
+- Caso o cartão passe a navegar para um artigo, implementar o link e verificar o uso por teclado.
+- Adicionar uma captura de tela e o endereço da versão publicada quando estiverem disponíveis.
 
 ## Colaboração com IA
 
-O ChatGPT foi utilizado como apoio na tradução dos materiais do desafio, no esclarecimento sobre o uso do arquivo `AGENTS.md` e na preparação desta documentação.
-
-O uso planejado do Codex no VS Code é como apoio à aprendizagem, com explicações, dicas e revisão das tentativas de implementação, seguindo as orientações do `AGENTS.md` do projeto.
+O ChatGPT apoiou a tradução dos materiais do desafio e a preparação inicial da documentação. O Codex auxiliou nesta revisão do README, conferindo o HTML, o CSS e os caminhos dos recursos para descrever a implementação existente e explicitar as verificações pendentes.
 
 ## Autor e créditos
 
